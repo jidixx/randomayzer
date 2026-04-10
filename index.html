@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Duty Manager</title>
+    <style>
+        :root { --bg: #f8f9fa; --primary: #007bff; --card-bg: #ffffff; }
+        body { font-family: 'Segoe UI', sans-serif; background: var(--bg); padding: 15px; margin: 0; }
+        .container { max-width: 500px; margin: auto; }
+        .card { background: var(--card-bg); border-radius: 12px; padding: 15px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); margin-bottom: 20px; }
+        .card-title { font-weight: bold; border-bottom: 2px solid #f0f0f0; padding-bottom: 8px; margin-bottom: 12px; color: #333; display: flex; justify-content: space-between; }
+        button { width: 100%; padding: 15px; background: var(--primary); color: white; border: none; border-radius: 10px; font-size: 16px; font-weight: bold; cursor: pointer; margin-bottom: 20px; }
+        .duty-row { display: flex; flex-direction: column; padding: 8px 0; border-bottom: 1px solid #f9f9f9; }
+        .lesson-num { font-weight: bold; color: var(--primary); font-size: 14px; margin-bottom: 4px; }
+        .spot-line { display: flex; justify-content: space-between; font-size: 13px; margin: 2px 0; }
+        .spot-name { color: #666; }
+        .student-name { font-weight: 600; color: #222; }
+        .floor-tag { background: #eee; padding: 2px 8px; border-radius: 4px; font-size: 11px; margin-top: 10px; display: inline-block; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <button onclick="generate()">🎲 Кезекшілікті анықтау</button>
+
+    <!-- ПЕРЕМЕНА -->
+    <div class="card">
+        <div class="card-title">🔔 Үзіліс (Перемена)</div>
+        <div id="peremena-box"></div>
+    </div>
+
+    <!-- САБАҚ КЕЗІ -->
+    <div class="card">
+        <div class="card-title">📖 Сабақ кезінде (1-6)</div>
+        <div id="sabak-box"></div>
+    </div>
+</div>
+
+<script>
+const students = [
+    "А.Кәусар Д.", "Е.Кәусар Д.", "Ербол Айя", "Е.Айша А.", "Бижакиева К.", 
+    "Кенжебекқызы Ш.", "С.Мариям Н.", "Т.Үмітжан Т.", "А.Мирас Т.", "Джуртпаев И.", 
+    "Д.Нұрасыл Д.", "Ж.Ислам Р.", "И.Мейіржан Қ.", "Қ.Еркебұлан А.", 
+    "М.Қайырлы Е.", "Русланұлы М.", "С.Нұрдаулет Н.", "С.Мирас С.", 
+    "Тимурұлы А.", "Тұрсымбаев С.", "Джумакан М."
+];
+
+const spots = [
+    { floor: "1-ҚАБАТ", list: ["Ақниет", "Главный вход", "Ресурс баспалдақ", "Вахта", "Асхана"] },
+    { floor: "2-ҚАБАТ", list: ["Символика", "Директор жақ", "Завучтар"] },
+    { floor: "3-ҚАБАТ", list: ["316 каб", "310 каб", "Дәретханалар"] }
+];
+
+function generate() {
+    let pool = [...students].sort(() => Math.random() - 0.5);
+    
+    // Перемена
+    let p_html = "";
+    let idx = 0;
+    spots.forEach(s => {
+        p_html += `<div class="floor-tag">${s.floor}</div>`;
+        s.list.forEach(place => {
+            p_html += `<div class="spot-line"><span class="spot-name">${place}:</span><span class="student-name">${pool[idx] || "—"}</span></div>`;
+            idx++;
+        });
+    });
+    document.getElementById('peremena-box').innerHTML = p_html;
+
+    // Сабақ (1-6)
+    let s_html = "";
+    for(let i=1; i<=6; i++) {
+        // Әр сабақ сайын студенттерді ауыстыру
+        let s_pool = [...students].sort(() => Math.random() - 0.5);
+        s_html += `
+            <div class="duty-row">
+                <div class="lesson-num">${i}-сабақ:</div>
+                <div class="spot-line"><span class="spot-name">📍 Главный вход (1):</span><span class="student-name">${s_pool[0]}</span></div>
+                <div class="spot-line"><span class="spot-name">📍 Ақниет (2):</span><span class="student-name">${s_pool[1]}, ${s_pool[2]}</span></div>
+            </div>`;
+    }
+    document.getElementById('sabak-box').innerHTML = s_html;
+}
+</script>
+</body>
+</html>
